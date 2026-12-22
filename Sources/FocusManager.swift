@@ -56,16 +56,8 @@ final class FocusManager: ObservableObject {
     }
 
     private func wireSubsystems() {
-        appBlocker.onBlockedAppAttempt = { [weak self] appName in
-            guard let self else { return }
-            self.popupPresenter.showBlockedPopup(targetName: appName, focusManager: self)
-        }
+        // Silent blocking: never show popups or steal focus from the user's current app.
         appBlocker.startObserving()
-
-        proxyServer.onBlockedDomainAccessed = { [weak self] domain in
-            guard let self else { return }
-            self.popupPresenter.showBlockedPopup(targetName: domain, focusManager: self)
-        }
         proxyServer.start(port: HelperIPC.pacPort)
     }
 
